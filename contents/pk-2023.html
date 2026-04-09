@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Mirip SNBT PK 2023 — Penalaran Kuantitatif</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="/index.html" class="navbar-title" id="navbar-title"></a>
+  <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── DRAWER ───────────────────────────────────────────────────────────────── -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-header-title">Navigasi</span>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <nav class="drawer-nav" id="drawer-nav"></nav>
+</div>
+
+<!-- ── HEADER ───────────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="topic-name" id="header-topic"></div>
+        <div class="topic-sub" id="header-sub"></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="soal-label">Jumlah Soal</div>
+      <div class="soal-count" id="soal-count-display">0 Butir</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTENT GRID WITH TOC ───────────────────────────────────────────────── -->
+<div class="content-grid">
+  <div class="grid-gutter"></div>
+  
+  <div class="content">
+    <div class="filter-card">
+      <div class="filter-title">Filter Materi</div>
+      <div class="filter-desc">Tampilkan soal berdasarkan topik yang dipilih</div>
+      <div class="filter-pills" id="filter-pills"></div>
+    </div>
+    <div class="soal-list" id="soal-list"></div>
+    <hr class="section-divider">
+    <button class="toggle-btn" id="toggle-btn" onclick="togglePembahasan()">
+      <div class="toggle-btn-icon">🔑</div>
+      <span class="toggle-btn-title">Buka Kunci Jawaban &amp; Pembahasan</span>
+      <span class="toggle-btn-sub">Klik untuk melihat pembahasan lengkap setiap soal</span>
+    </button>
+    <div class="pembahasan-section" id="pembahasan-section">
+      <div class="review-banner">
+        <div class="review-banner-icon">💡</div>
+        <div>
+          <div class="review-banner-title">Review Pembahasan</div>
+          <div class="review-banner-desc">Pelajari setiap langkah penyelesaian dengan saksama untuk memperkuat pemahaman konsep.</div>
+        </div>
+      </div>
+      <div id="pembahasan-list"></div>
+    </div>
+  </div>
+  
+  <aside class="toc">
+    <div class="toc-sticky">
+      <div class="toc-section">
+        <div class="toc-label">SOAL</div>
+        <nav class="toc-links" id="toc-soal"></nav>
+      </div>
+      <div class="toc-section">
+        <div class="toc-label">PEMBAHASAN</div>
+        <nav class="toc-links" id="toc-pembahasan"></nav>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="/js/data-2023.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

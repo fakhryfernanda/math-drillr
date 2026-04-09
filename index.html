@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan SNBT — Beranda</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.hero-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 80px 24px;
+  text-align: center;
+  color: #fff;
+}
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.hero-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  max-width: 900px;
+  margin: -60px auto 60px;
+  padding: 0 24px;
+}
+.course-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.course-header {
+  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+  padding: 32px 28px;
+  color: #fff;
+}
+.course-year {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+.course-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.course-desc {
+  font-size: 0.9rem;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+.course-body {
+  padding: 28px;
+}
+.course-meta {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+.meta-icon {
+  font-size: 1.1rem;
+}
+.meta-value {
+  font-weight: 600;
+  color: #1e2130;
+}
+.course-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topic-tag {
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.footer-section {
+  background: #1e2130;
+  color: #9ca3af;
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────────────────────── -->
+<nav class="navbar">
+  <span class="navbar-title">Latihan SNBT</span>
+  <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── DRAWER ───────────────────────────────────────────────────────────────── -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-header-title">Navigasi</span>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <nav class="drawer-nav">
+    <div class="drawer-nav-section">Halaman</div>
+    <a href="/index.html" class="active">Beranda</a>
+    <a href="/contents/pk-2023.html">Latihan Mirip 2023</a>
+    <a href="/contents/pk-2024.html">Latihan Mirip 2024</a>
+  </nav>
+</div>
+
+<!-- ── HERO SECTION ────────────────────────────────────────────────────────── -->
+<div class="hero-section">
+  <h1 class="hero-title">Latihan SNBT</h1>
+  <p class="hero-subtitle">Kumpulan soal latihan mirip SNBT untuk Penalaran Kuantitatif dan Pengetahuan Kuantitatif. Pelajari konsep dengan pembahasan lengkap setiap soal.</p>
+</div>
+
+<!-- ── COURSE GRID ─────────────────────────────────────────────────────────── -->
+<div class="course-grid">
+  <a href="/contents/pk-2023.html" class="course-card">
+    <div class="course-header">
+      <div class="course-year">Latihan Mirip 2023</div>
+      <div class="course-name">Penalaran Kuantitatif</div>
+      <div class="course-desc">Soal latihan mirip SNBT 2023 dengan pembahasan lengkap</div>
+    </div>
+    <div class="course-body">
+      <div class="course-meta">
+        <div class="meta-item">
+          <span class="meta-icon">📝</span>
+          <span><span class="meta-value">10</span> Soal</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">📚</span>
+          <span><span class="meta-value">5</span> Topik</span>
+        </div>
+      </div>
+      <div class="course-topics">
+        <span class="topic-tag">Geometri Ruang</span>
+        <span class="topic-tag">Trigonometri</span>
+        <span class="topic-tag">Statistika</span>
+        <span class="topic-tag">Peluang</span>
+        <span class="topic-tag">Geometri</span>
+      </div>
+    </div>
+  </a>
+
+  <a href="/contents/pk-2024.html" class="course-card">
+    <div class="course-header">
+      <div class="course-year">Latihan Mirip 2024</div>
+      <div class="course-name">Pengetahuan Kuantitatif</div>
+      <div class="course-desc">Soal latihan mirip SNBT 2024 dengan pembahasan lengkap</div>
+    </div>
+    <div class="course-body">
+      <div class="course-meta">
+        <div class="meta-item">
+          <span class="meta-icon">📝</span>
+          <span><span class="meta-value">10</span> Soal</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">📚</span>
+          <span><span class="meta-value">8</span> Topik</span>
+        </div>
+      </div>
+      <div class="course-topics">
+        <span class="topic-tag">Perbandingan Bilangan</span>
+        <span class="topic-tag">Operasi Tabel</span>
+        <span class="topic-tag">Diagram Alur</span>
+        <span class="topic-tag">Barisan</span>
+        <span class="topic-tag">Fungsi</span>
+        <span class="topic-tag">Aritmatika</span>
+      </div>
+    </div>
+  </a>
+</div>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────────────── -->
+<div class="footer-section">
+  <p>© 2024 Latihan SNBT. Semua hak dilindungi.</p>
+</div>
+
+<script>
+function openDrawer() {
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("drawer-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("drawer-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+</script>
+</body>
+</html>

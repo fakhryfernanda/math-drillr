@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Page Title</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+  USAGE INSTRUCTIONS:
+  
+  1. Copy this file to contents/ directory (e.g., contents/latihan-1.html)
+  2. Copy template/data-template.js to js/data-yourpage.js
+  3. Fill in CONFIG and soalData in your data file
+  4. Update the script src below to point to your data file
+  5. The page title will be set automatically from CONFIG.judul
+  
+  EXAMPLE:
+  If you create js/data-latihan1.js, change line 86 to:
+  <script src="/js/data-latihan1.js"></script>
+  
+  NOTE: Quiz pages should be placed in contents/ directory.
+  The index.html stays in the root as the entry point.
+  
+  All styling comes from /css/style.css
+  All functionality comes from /js/main.js
+  Only your data (CONFIG and soalData) is unique per page
+══════════════════════════════════════════════════════════════════════════ -->
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+  NAVBAR: Clickable title (left) and hamburger menu (right)
+  ══════════════════════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="/index.html" class="navbar-title" id="navbar-title"></a>
+  <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+  FLOATING DROPDOWN MENU: Appears below navbar when hamburger is clicked
+  ══════════════════════════════════════════════════════════════════════════ -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-header-title">Navigasi</span>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <nav class="drawer-nav" id="drawer-nav"></nav>
+</div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="topic-name" id="header-topic"></div>
+        <div class="topic-sub" id="header-sub"></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="soal-label">Jumlah Soal</div>
+      <div class="soal-count" id="soal-count-display">0 Butir</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+  CONTENT WITH TABLE OF CONTENTS
+  
+  Layout: Centered content with fixed-position ToC on the right
+  - Content: 55vw width, centered with margin: 0 auto
+  - ToC: Fixed position to the right of content (calculated position)
+  
+  The ToC uses position: fixed and stays visible while scrolling.
+  On mobile (≤768px), the ToC is hidden.
+  ══════════════════════════════════════════════════════════════════════════ -->
+<div class="content-grid">
+  <div class="content">
+    <div class="filter-card">
+      <div class="filter-title">Filter Materi</div>
+      <div class="filter-desc">Tampilkan soal berdasarem topik yang dipilih</div>
+      <div class="filter-pills" id="filter-pills"></div>
+    </div>
+    <div class="soal-list" id="soal-list"></div>
+    <hr class="section-divider">
+    <button class="toggle-btn" id="toggle-btn" onclick="togglePembahasan()">
+      <div class="toggle-btn-icon">🔑</div>
+      <span class="toggle-btn-title">Buka Kunci Jawaban &amp; Pembahasan</span>
+      <span class="toggle-btn-sub">Klik untuk melihat pembahasan lengkap setiap soal</span>
+    </button>
+    <div class="pembahasan-section" id="pembahasan-section">
+      <div class="review-banner">
+        <div class="review-banner-icon">💡</div>
+        <div>
+          <div class="review-banner-title">Review Pembahasan</div>
+          <div class="review-banner-desc">Pelajari setiap langkah penyelesaian dengan saksama untuk memperkuat pemahaman konsep.</div>
+        </div>
+      </div>
+      <div id="pembahasan-list"></div>
+    </div>
+  </div>
+  
+  <aside class="toc">
+    <div class="toc-sticky">
+      <div class="toc-section">
+        <div class="toc-label">SOAL</div>
+        <nav class="toc-links" id="toc-soal"></nav>
+      </div>
+      <div class="toc-section">
+        <div class="toc-label">PEMBAHASAN</div>
+        <nav class="toc-links" id="toc-pembahasan"></nav>
+      </div>
+    </div>
+  </aside>
+</div>
+</aside>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+  UPDATE THIS LINE: Point to your data file in js/ directory
+══════════════════════════════════════════════════════════════════════════ -->
+<script src="/js/data-template.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
