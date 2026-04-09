@@ -16,6 +16,34 @@ const KATEX_OPTS = {
 
 let activeFilter = "Semua";
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// SIMPLE MARKDOWN PARSER (for non-HTML soal/opsi)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+function parseMarkdown(text) {
+  if (!text) return text;
+  let html = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  // Blockquote: > teks → <blockquote>teks</blockquote>
+  html = html.replace(/^&gt;\s+(.+)$/gm, '<blockquote>$1</blockquote>');
+
+  // Bold: **teks** → <strong>teks</strong>
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+  // Italic: *teks* → <em>teks</em>
+  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+  return html;
+}
+
+function renderMarkdownOrPlain(text, isHtml) {
+  if (isHtml) return text;
+  return parseMarkdown(text);
+}
+
 function getKategori() {
   return ["Semua", ...Array.from(new Set(soalData.map(s => s.kategori)))];
 }
@@ -55,12 +83,13 @@ function renderSoal() {
     card.className = "soal-card";
     card.dataset.kategori = s.kategori;
     card.id = "soal-" + s.id;
+    const soalHtml = s.soalIsHtml ? s.soal : parseMarkdown(s.soal);
     card.innerHTML = `
       <div class="card-header">
         <span class="badge-nomor">${s.id}</span>
         <span class="badge-kategori">${s.kategori}</span>
       </div>
-      <div class="soal-text"${s.soalIsHtml ? ' style="white-space:normal"' : ''}>${s.soal}</div>
+      <div class="soal-text"${s.soalIsHtml ? ' style="white-space:normal"' : ''}>${soalHtml}</div>
       ${s.tabel ? `
       <table class="soal-table">
         <thead><tr><th>P</th><th>Q</th></tr></thead>
@@ -70,7 +99,7 @@ function renderSoal() {
         ${s.opsi.map((o, i) => `
           <div class="option-item" onclick="selectOption(${s.id}, ${i})">
             <span class="option-letter">${o.huruf}</span>
-            <span class="option-text">${o.teks}</span>
+            <span class="option-text">${parseMarkdown(o.teks)}</span>
           </div>`).join("")}
       </div>`;
     list.appendChild(card);
@@ -91,16 +120,18 @@ function renderPembahasan() {
     item.className = "pembahasan-item";
     item.dataset.kategori = s.kategori;
     item.id = "pb-" + s.id;
+    const soalHtml = s.soalIsHtml ? s.soal : parseMarkdown(s.soal);
+    const jawabanOpsi = s.opsi[s.jawaban];
     item.innerHTML = `
       <div class="pb-header">
         <span class="badge-nomor">${s.id}</span>
         <span class="badge-kategori">${s.kategori}</span>
       </div>
       <hr class="pb-divider">
-      <div class="pb-soal-box"${s.soalIsHtml ? ' style="white-space:normal"' : ''}>${s.soal}</div>
+      <div class="pb-soal-box"${s.soalIsHtml ? ' style="white-space:normal"' : ''}>${soalHtml}</div>
       <div class="pb-jawaban-row">
         <span class="pb-jawaban-label">Jawaban:</span>
-        <span class="pb-jawaban-badge">${s.opsi[s.jawaban].huruf}. ${s.opsi[s.jawaban].teks}</span>
+        <span class="pb-jawaban-badge">${jawabanOpsi.huruf}. ${parseMarkdown(jawabanOpsi.teks)}</span>
       </div>
       <div class="pb-konten">
         <div class="pb-konten-header">Pembahasan:</div>

@@ -373,6 +373,29 @@ body {
   margin-bottom: 18px;
 }
 
+.soal-text blockquote,
+.pb-soal-box blockquote {
+  border-left: 3px solid #7c3aed;
+  margin: 10px 0;
+  padding: 8px 16px;
+  background: #f5f3ff;
+  border-radius: 0 6px 6px 0;
+  color: #374151;
+  font-style: italic;
+}
+
+.soal-text strong,
+.pb-soal-box strong {
+  font-weight: 700;
+  color: #1e2130;
+}
+
+.soal-text em,
+.pb-soal-box em {
+  font-style: italic;
+  color: #374151;
+}
+
 .soal-table {
   border-collapse: collapse;
   margin: 12px 0;
