@@ -3,39 +3,8 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 
 document.title = CONFIG.judul;
-document.getElementById("navbar-title").textContent  = CONFIG.website;
 document.getElementById("header-topic").textContent  = CONFIG.topik;
 document.getElementById("header-sub").textContent    = CONFIG.subtopik;
-
-(function() {
-  const nav = document.getElementById("drawer-nav");
-  if (!CONFIG.nav || CONFIG.nav.length === 0) return;
-  const label = document.createElement("div");
-  label.className = "drawer-nav-section";
-  label.textContent = "Halaman";
-  nav.appendChild(label);
-  CONFIG.nav.forEach(item => {
-    const a = document.createElement("a");
-    a.href = item.href;
-    a.textContent = item.label;
-    if (item.active) a.className = "active";
-    nav.appendChild(a);
-  });
-})();
-
-function openDrawer() {
-  document.getElementById("drawer").classList.add("open");
-  document.getElementById("drawer-overlay").classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-
-function closeDrawer() {
-  document.getElementById("drawer").classList.remove("open");
-  document.getElementById("drawer-overlay").classList.remove("open");
-  document.body.style.overflow = "";
-}
-
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 const KATEX_OPTS = {
   delimiters: [

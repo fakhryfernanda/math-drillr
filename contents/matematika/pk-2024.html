@@ -11,22 +11,7 @@
 </head>
 <body>
 
-<!-- ── NAVBAR ───────────────────────────────────────────────────────────────── -->
-<nav class="navbar">
-  <a href="/index.html" class="navbar-title" id="navbar-title"></a>
-  <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
-<div class="drawer" id="drawer">
-  <div class="drawer-header">
-    <span class="drawer-header-title">Navigasi</span>
-    <button class="drawer-close" onclick="closeDrawer()">✕</button>
-  </div>
-  <nav class="drawer-nav" id="drawer-nav"></nav>
-</div>
+<script src="/js/components.js"></script>
 
 <div class="header">
   <div class="header-inner">
@@ -91,7 +76,13 @@
   </aside>
 </div>
 
-<script src="/js/data-2024.js"></script>
+<script src="/js/pk-2024.js"></script>
+<script>
+renderHeader({
+  title: CONFIG.website,
+  navItems: CONFIG.nav,
+});
+</script>
 <script src="/js/main.js"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@ const CONFIG = {
   judul:    "Latihan Mirip SNBT PK 2024 — Pengetahuan Kuantitatif",
   nav: [
     { label: "Beranda", href: "/index.html" },
-    { label: "Latihan Mirip 2023", href: "/contents/pk-2023.html" },
-    { label: "Latihan Mirip 2024", href: "/contents/pk-2024.html", active: true },
+    { label: "Latihan Mirip 2023", href: "/contents/matematika/pk-2023.html" },
+    { label: "Latihan Mirip 2024", href: "/contents/matematika/pk-2024.html", active: true },
   ],
 };
 

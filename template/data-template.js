@@ -1,18 +1,18 @@
 // ═══════════════════════════════════════════════════════════════════════════════
-// DATA TEMPLATE for SNBT Quiz Pages
+// DATA TEMPLATE for Quiz Pages
 // ═══════════════════════════════════════════════════════════════════════════════
 //
 // USAGE:
 // 1. Copy this file to js/data-yourpage.js (e.g., js/data-latihan1.js)
 // 2. Fill in CONFIG with your page information
 // 3. Replace soalData with your actual questions
-// 4. Copy template/template.html to yourpage.html
+// 4. Copy template/template.html to contents/yourpage.html
 // 5. Update the script src in the HTML to point to your data file
 //
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const CONFIG = {
-  website:  "Nama Website",           // Displayed in navbar (e.g., "Latihan SNBT")
+  website:  "Nama Website",           // Displayed in navbar (e.g., "Latihan Soal")
   topik:    "Nama Topik",             // Main topic (e.g., "Penalaran Kuantitatif")
   subtopik: "Subtopik atau Deskripsi", // Subtitle (e.g., "SNBT · Latihan Mirip 2023")
   judul:    "Judul Lengkap Halaman",  // For <title> tag (e.g., "Latihan SNBT PK 2023")

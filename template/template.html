@@ -13,45 +13,27 @@
 
 <!-- ══════════════════════════════════════════════════════════════════════════
   USAGE INSTRUCTIONS:
-  
+
   1. Copy this file to contents/ directory (e.g., contents/latihan-1.html)
   2. Copy template/data-template.js to js/data-yourpage.js
   3. Fill in CONFIG and soalData in your data file
   4. Update the script src below to point to your data file
   5. The page title will be set automatically from CONFIG.judul
-  
+
   EXAMPLE:
-  If you create js/data-latihan1.js, change line 86 to:
+  If you create js/data-latihan1.js, change the script src to:
   <script src="/js/data-latihan1.js"></script>
-  
+
   NOTE: Quiz pages should be placed in contents/ directory.
   The index.html stays in the root as the entry point.
-  
+
+  The navbar and drawer are rendered automatically by /js/components.js
   All styling comes from /css/style.css
-  All functionality comes from /js/main.js
+  All quiz functionality comes from /js/main.js
   Only your data (CONFIG and soalData) is unique per page
 ══════════════════════════════════════════════════════════════════════════ -->
 
-<!-- ══════════════════════════════════════════════════════════════════════════
-  NAVBAR: Clickable title (left) and hamburger menu (right)
-  ══════════════════════════════════════════════════════════════════════════ -->
-<nav class="navbar">
-  <a href="/index.html" class="navbar-title" id="navbar-title"></a>
-  <button class="hamburger" onclick="openDrawer()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- ══════════════════════════════════════════════════════════════════════════
-  FLOATING DROPDOWN MENU: Appears below navbar when hamburger is clicked
-  ══════════════════════════════════════════════════════════════════════════ -->
-<div class="drawer" id="drawer">
-  <div class="drawer-header">
-    <span class="drawer-header-title">Navigasi</span>
-    <button class="drawer-close" onclick="closeDrawer()">✕</button>
-  </div>
-  <nav class="drawer-nav" id="drawer-nav"></nav>
-</div>
+<script src="/js/components.js"></script>
 
 <div class="header">
   <div class="header-inner">
@@ -129,6 +111,12 @@
   UPDATE THIS LINE: Point to your data file in js/ directory
 ══════════════════════════════════════════════════════════════════════════ -->
 <script src="/js/data-template.js"></script>
+<script>
+renderHeader({
+  title: CONFIG.website,
+  navItems: CONFIG.nav,
+});
+</script>
 <script src="/js/main.js"></script>
 </body>
 </html>
